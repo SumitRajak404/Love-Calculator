@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Love Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: purple; /* Changed background to purple */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 300px;
+    }
+    h1 {
+      color: #800080; /* Dark purple for heading */
+      margin-bottom: 20px;
+    }
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 2px solid #800080;
+      border-radius: 8px;
+      outline: none;
+    }
+    button {
+      background: #800080;
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 15px;
+    }
+    button:hover {
+      background: #5a005a; /* Slightly darker purple on hover */
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>💖Love Calculator</h1>
+    <form id="loveForm">
+      <input type="text" id="name1" placeholder="Your Name" required>
+      <input type="text" id="name2" placeholder="Partner's Name" required>
+      <button type="submit">Calculate Love</button>
+    </form>
+    <div class="result" id="result">
+      Enter names and click calculate 💕
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("loveForm");
+    const resultDiv = document.getElementById("result");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const name1 = document.getElementById("name1").value.trim();
+      const name2 = document.getElementById("name2").value.trim();
+
+      if (name1 === "" || name2 === "") {
+        resultDiv.textContent = "Please enter both names 💌";
+        return;
+      }
+
+      // First letter match → 101% Love
+      if (name1[0].toLowerCase() === name2[0].toLowerCase()) {
+        resultDiv.textContent = `${name1} ❤️ ${name2} = 101% Love! 💘`;
+      } else {
+        const loveScore = Math.floor(Math.random() * 51) + 50;
+        resultDiv.textContent = `${name1} ❤️ ${name2} = ${loveScore}% Love!`;
+      }
+    });
+  </script>
+</body>
+</html>
